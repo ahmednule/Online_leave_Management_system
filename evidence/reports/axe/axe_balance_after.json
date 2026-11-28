@@ -1,0 +1,15 @@
+{
+  "screen": "balance",
+  "url": "http://127.0.0.1:8000/balance/",
+  "label": "after",
+  "violations": [
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "elements": [
+        "html"
+      ]
+    }
+  ]
+}
