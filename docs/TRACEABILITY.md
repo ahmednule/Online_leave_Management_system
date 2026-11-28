@@ -2,7 +2,7 @@
 
 Sources: docs/TEST_BASIS.md (requirements and rules), docs/RISK_REGISTER.md (risks), tests/team/ (tests).
 Result key: PASS = test passes. XFAIL = test fails because of an open defect (marked in the test; see GitHub Issues).
-Last updated: 101 tests, 89 passed, 12 xfailed (after commit c62c244 plus the rejection notification test).
+Last updated: 204 passed, 29 xfailed (after the direct-call tests were added).
 
 ## Requirements to tests
 
@@ -11,7 +11,8 @@ Last updated: 101 tests, 89 passed, 12 xfailed (after commit c62c244 plus the re
 | FR1 | Employee can submit an application | test_apply_leave::test_apply_creates_pending_application, test_lifecycle_branches::test_apply_form_page_loads | PASS | PR2, PR3 | Covered |
 | FR1 | (input validation) | test_apply_defects::test_invalid_date_text_does_not_crash | XFAIL (DEF-003) | PR3 | Defect found |
 | FR2 | New application is Pending, balance unchanged | test_apply_leave::test_apply_creates_pending_application, test_apply_does_not_change_balance | PASS | PR1 | Covered |
-| FR3 | Overlapping application is refused | test_apply_leave::test_overlapping_application_is_refused, test_lifecycle_branches::test_overlap_error_re_renders_form | PASS (same dates, start inside range) | PR4 | Partly covered: decision table for BR2 still to add |
+| FR3 | Overlapping application is refused | test_apply_leave::test_overlapping_application_is_refused, test_lifecycle_branches::test_overlap_error_re_renders_form, test_mcc_mcdc::test_overlap_rule_all_16_combinations, test_overlap_rule_mcdc_pairs | PASS (16-combination decision table and MC/DC pairs) | PR4 | Covered |
+| FR3 | (Approved leave, partial overlap) | test_mcc_mcdc::test_overlap_with_approved_leave_is_refused, test_new_range_that_runs_into_existing_leave_is_refused | XFAIL (DEF-009) | PR4 | Defect found |
 | FR4 | Cancel only own Pending application | test_cancel_and_access::test_owner_cancels_pending_application, test_other_employee_cannot_cancel, test_approved_application_cannot_be_cancelled | PASS | PR5, PR6 | Covered |
 | FR4 | (HTTP method) | test_cancel_and_access::test_cancel_by_plain_get_is_refused | XFAIL (DEF-005) | PR6 | Defect found |
 | FR5 | Employee sees only own applications and balance | test_cancel_and_access::test_employee_cannot_view_another_employees_application, test_owner_and_admin_can_view_application; test_lifecycle_branches::test_balance_page_shows_own_balance, test_home_counts_pending_and_approved, test_notification_page_filters | PASS | PR5 | Covered |
@@ -27,9 +28,9 @@ Last updated: 101 tests, 89 passed, 12 xfailed (after commit c62c244 plus the re
 
 | Rule | Description | Tests | Result | Risks | Status |
 |------|-------------|-------|--------|-------|--------|
-| BR1 | Duration at least 1 day and not above balance | test_apply_defects::test_end_date_before_start_date_is_refused, test_leave_longer_than_balance_is_refused | XFAIL (DEF-001, DEF-002) | PR1, PR2 | Defect found. 3-point boundary tests still to add |
-| BR2 | Overlap refused (same user, active status, dates overlap) | test_overlapping_application_is_refused, test_overlap_error_re_renders_form | PASS (limited cases) | PR4 | Partly covered. Decision table still to add |
-| BR3 | Only Pending can change state | test_second_approval_does_not_deduct_again, test_reject_after_approval_is_refused, test_owner_cancels_pending_application, test_approved_application_cannot_be_cancelled, test_reject_twice_keeps_first_reason | PASS | PR1, PR5 | Partly covered. State transition tests from Rejected and Cancelled still to add |
+| BR1 | Duration at least 1 day and not above balance | test_apply_defects::test_end_date_before_start_date_is_refused, test_leave_longer_than_balance_is_refused; tests/team/api/test_api_generated.py (EP and 3-point BVA) | XFAIL (DEF-001, DEF-002) | PR1, PR2 | Defect found |
+| BR2 | Overlap refused (same user, active status, dates overlap) | test_mcc_mcdc::test_overlap_rule_all_16_combinations, test_overlap_rule_mcdc_pairs, test_apply_leave::test_overlapping_application_is_refused | PASS, XFAIL (DEF-009) | PR4 | Covered, defect found |
+| BR3 | Only Pending can change state | test_second_approval_does_not_deduct_again, test_reject_after_approval_is_refused, test_owner_cancels_pending_application, test_approved_application_cannot_be_cancelled, test_reject_twice_keeps_first_reason; tests/team/api/test_api_rules.py::test_state_transitions | PASS | PR1, PR5 | Covered |
 | BR4 | Rejection needs a non-empty reason | test_approve_reject::test_reject_with_empty_reason_is_refused | XFAIL (DEF-004) | PR7 | Defect found |
 
 ## Defects to risks
@@ -44,21 +45,23 @@ Last updated: 101 tests, 89 passed, 12 xfailed (after commit c62c244 plus the re
 | DEF-006 | Registration returns 500 after creating the account | registration | PR3 | test_register_creates_account_and_logs_in |
 | DEF-007 | Admin approval does not deduct the balance | FR7 | PR1 | test_admin_bulk_approve_deducts_balance |
 | DEF-008 | update_profile and update_contact pages crash (missing template) | profile pages | PR3 | test_edit_pages_load and two others |
+| DEF-009 | Overlap check ignores Approved leave and partial overlaps | FR3, BR2 | PR4 | test_overlap_with_approved_leave_is_refused, test_new_range_that_runs_into_existing_leave_is_refused |
+| DEF-010 | Django SECRET_KEY is committed and DEBUG is enabled | configuration | PR8 | SonarQube and source review of settings.py |
+| DEF-011 | admin_analytics and manage_leave_types have no URL (dead code) | admin features | PR8 | test_direct_views.py (direct-call tests) |
 
 ## Requirements coverage (current)
 
 - Requirements with at least one executed test: FR1 to FR10 = 10 of 10 = 100%.
-- Fully covered with no known gap: 9 of 10 (FR3 is partly covered).
+- Requirements with a known open defect: FR1, FR3, FR4, FR7 (see Defects to risks).
 - Metric used in the weekly report: requirements coverage = requirements with at least one executed test / total requirements.
 
 ## Code coverage (coverage.py, statements and branches)
 
 - Measured over users/ and leave_management_system/ (migrations, tests, asgi.py, wsgi.py and users/tests.py omitted: startup boilerplate and an empty file, no business logic).
-- 632 of 675 statements covered = 93.6%. Branch partials: 0 in every file.
+- 671 of 675 statements covered = 99.4%. 120 of 120 branches covered = 100%. Branch partials: 0 in every file.
 - Baseline before our tests: 47% (evidence 23 and 24).
+- admin_analytics and manage_leave_types have no URL, so they are tested by calling the view directly in tests/team/test_direct_views.py. This is also reported as a dead-code finding (DEF-011).
 
 | Uncovered lines | Code | Justification |
 |-----------------|------|---------------|
-| users/views.py 417-431 | admin_analytics | No URL routes to it, so it cannot run. |
-| users/views.py 443-467 | manage_leave_types | No URL routes to it, so it cannot run. |
-| users/views.py 484-487 | second half of register | Unreachable until DEF-006 is fixed: registration crashes before these lines. |
+| users/views.py 484-487 | second half of register | Unreachable until DEF-006 is fixed: registration crashes before these lines. See docs/COVERAGE_JUSTIFICATION.md. |
