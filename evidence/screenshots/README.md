@@ -50,3 +50,10 @@ All screenshots were taken by a project member on their own screen and are not e
 | 51_coverage_final_99_statement_100_branch.png | Terminal: 204 passed, 29 xfailed and the coverage table (99% statement, 100% branch) | White-box unit testing |
 | 52_coverage_views_html_final.png | Coverage report for views.py after our tests, only lines 484-487 missing | White-box unit testing |
 
+| A01_sonar_overview_after_refresh.png | SonarQube Projects page after the coverage refresh: gate Failed, 92.8% coverage | Static analysis (SonarQube) |
+| A02_sonar_duplicates.png | SonarQube duplications overview | Static analysis (SonarQube) |
+| A03_sonar_function_complexity.png | SonarQube function-complexity issue (rule python:FunctionComplexity) | Static analysis (SonarQube) |
+| A04_sonar_coverage.png | SonarQube coverage overview | Static analysis (SonarQube) |
+| A05_mutation_baseline.png | mutmut baseline run: 228 killed, 87 survived | Mutation analysis |
+| A06_mutation_custom.png | Custom business-rule mutation operators: 4 of 9 killed before the new tests | Mutation analysis |
+| A07_mutation_final.png | mutmut final run: 278 killed, 37 survived, score 88.3% | Mutation analysis |
