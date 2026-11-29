@@ -57,3 +57,4 @@ All screenshots were taken by a project member on their own screen and are not e
 | A05_mutation_baseline.png | mutmut baseline run: 228 killed, 87 survived | Mutation analysis |
 | A06_mutation_custom.png | Custom business-rule mutation operators: 4 of 9 killed before the new tests | Mutation analysis |
 | A07_mutation_final.png | mutmut final run: 278 killed, 37 survived, score 88.3% | Mutation analysis |
+| A08_branch_protection.png | Branch protection rule on main: pull request required, status check Unit and API tests with coverage required | CI quality gate |
