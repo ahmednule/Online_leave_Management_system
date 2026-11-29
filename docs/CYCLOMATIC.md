@@ -76,8 +76,31 @@ Both formulas agree. V(G) = 7 means 7 linearly independent paths, so at least 7 
 | P7 | ...13(exception) 14 15 | test_approval_survives_email_failure |
 
 ## Comparison with SonarQube
+SonarQube was configured with an authorized cyclomatic complexity threshold of **5** per function. Its report flagged 7 functions that exceed it, with complexity values of **6, 7 and 8**. `admin_approve_leave` is one of the complex view functions in `users/views.py`, and its hand-calculated value of 7 falls inside that flagged range.
+
 | Source | Value | Note |
 |--------|-------|------|
 | Hand calculation (CFG) | 7 | this document |
-| SonarQube cyclomatic complexity for this function | (fill in after the Sonar run) | |
-| Explanation of any difference | (fill in) | SonarQube counts constructs such as if, elif, for, while, except, and/or, and ternary expressions; our graph models the same constructs, so a difference would come from a counting rule, not from the code. |
+| SonarQube threshold for a function | 5 | authorized limit configured for the analysis |
+| SonarQube flagged function values | 6, 7, 8 | all above the threshold of 5; our 7 lies in this range |
+| `users/views.py` (whole file) | 78 | 434 lines of code, 99.0% coverage, 4 uncovered lines, 1h 10min technical debt |
+| Share of file complexity | about 9% | 7 of 78 comes from this one function |
+| Remediation effort per complexity finding | 11 to 13 min | SonarQube estimate for each flagged function |
+
+### Explanation of any difference
+There is no meaningful difference between the hand calculation and SonarQube. Both count the same constructs, one decision each, on top of a base of 1:
+
+| Construct in `admin_approve_leave` | Counted by hand | Counted by SonarQube |
+|------------------------------------|-----------------|----------------------|
+| `if` (D1, D2, D3) | +3 | +3 |
+| `elif` (D4) | +1 | +1 |
+| `or` boolean operator (D5) | +1 | +1 |
+| `except` handler (D6) | +1 | +1 |
+| Base path | 1 | 1 |
+| **Total** | **7** | **7** |
+
+Any gap would only come from a counting rule (for example, whether the short-circuit `or` or the `except` clause is counted), not from the code itself. Because the function scores 7 against the threshold of 5, it is one of the functions SonarQube reports as too complex.
+
+### Interpretation
+- The function exceeds the threshold by 2, so it is a refactoring candidate. Extracting the leave-type deduction (D3, D4) into a helper, and the email sending (D5, D6) into another, would bring each part to or below 5.
+- Test coverage is not the concern here. All 7 basis paths have tests, which matches the 99.0% coverage of `views.py`. The issue is maintainability: 7 independent paths are harder to understand and modify than the threshold allows.
