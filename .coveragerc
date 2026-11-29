@@ -1,9 +1,14 @@
 [run]
+relative_files = True
 branch = True
-source = users, leave_management_system
+source = .
 omit =
     */migrations/*
     tests/*
+    scripts/*
+    venv/*
+    node_modules/*
+    manage.py
     leave_management_system/asgi.py
     leave_management_system/wsgi.py
     users/tests.py
