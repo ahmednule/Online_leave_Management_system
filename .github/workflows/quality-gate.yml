@@ -1,0 +1,28 @@
+name: quality-gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    name: Unit and API tests with coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run tests under coverage
+        run: coverage run -m pytest -q -W ignore
+
+      - name: Enforce the coverage threshold
+        run: coverage report --fail-under=97
