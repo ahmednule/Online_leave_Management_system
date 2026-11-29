@@ -33,7 +33,7 @@ Preventive action: maintain an entry-point-to-postcondition matrix for each stat
 
 ## RCA 2: DEF-016 — failed approval write causes double deduction on retry
 
-Risk: PR1 (Critical). GitHub: [issue #19](https://github.com/momnakhan24/Online_leave_Management_system/issues/19). Status: fixed and verified in the working branch; issue remains open until the fixing PR is merged.
+Risk: PR1 (Critical). GitHub: [issue #19](https://github.com/momnakhan24/Online_leave_Management_system/issues/19). Status: fixed, verified, merged in PR #20, and closed.
 
 ### Five Whys
 
@@ -103,17 +103,19 @@ Severity uses the project's defect labels where an issue exists; `Info/control` 
 | Performance | All four `/balance/` runs pass p95 ≤500 ms and failures <1% | Read-only query/template path is small enough for tested local workloads | Info/control | PR1 / EC4 | Retain raw summaries and rerun after code/database/deployment changes |
 | Performance | 1-VU throughput varied 99.58 to 70.22 req/s; individual maxima exceeded one second | Older shared host/runtime scheduling causes variability and tail outliers hidden by p95 | Minor observation | PR1 / EC4 | Keep repeated runs, report max alongside p95, control background load; do not generalize beyond this host |
 | Performance | 5-VU p95 rose to 94–96 ms without SQLite errors | CPU/template contention increased latency; chosen operation performs reads, not lock-prone writes | Info/scope limit | PR1 / EC4 | Test a write workload separately before making claims about SQLite write concurrency |
-| Recovery | Failed application save commits balance deduction; retry deducts again (DEF-016) | Multi-record approval lacked atomic transaction and failure injection coverage | Critical | PR1 | Fixed with atomic transaction/row locks; B10 passes; close issue after fixing PR merges |
+| Recovery | Failed application save commits balance deduction; retry deducts again (DEF-016) | Multi-record approval lacked atomic transaction and failure injection coverage | Critical | PR1 | Fixed with atomic transaction/row locks; B10 passes; issue closed |
 
 ## Priority conclusions
 
-1. Merge and verify DEF-016 first because it is a demonstrated Critical data-integrity failure, even though data-integrity is not the largest Pareto category.
+1. Continue regression coverage for fixed DEF-016 because it was a demonstrated Critical data-integrity failure, even though data-integrity is not the largest Pareto category.
 2. Fix DEF-007 by centralizing all approval entry points on the same atomic operation; otherwise the custom route and Django admin remain behaviorally inconsistent.
 3. Address the security cluster systematically: production settings/secrets, dependency gate, CSP, and local/pinned frontend assets.
 4. Continue validation/business-rule fixes using the existing EP, BVA, decision-table, and state-transition tests as executable acceptance criteria.
 
-## Current issue snapshot and triage
+## Current issue state and historical snapshot
 
-The saved GitHub snapshot (`evidence/reports/issues_snapshot.json`) contains **16 open issues**: 3 critical, 10 major, and 3 minor. This count is current to the saved snapshot; DEF-006 and DEF-016 fixes are present in code but their GitHub issues remain open in that snapshot pending administrative closure/verification.
+The saved `evidence/reports/issues_snapshot.json` and Pareto chart capture all 16 defects before closures and are retained as historical analysis evidence. Live GitHub state verified on 29 November 2026 is **13 open and 3 closed**. Open defects comprise 2 critical, 8 major and 3 minor issues. DEF-006, DEF-015 and DEF-016 are fixed and closed.
+
+The Pareto category totals remain based on all 16 discovered defects, which is appropriate for root-cause prevention analysis; closure does not erase a discovered defect from the Pareto dataset.
 
 DEF-011 is **confirmed, minor severity, low priority, open**. Triage decision: keep the issue open as a low-priority product decision. The product owner can add supported routes with access tests or remove the unused views/templates. Direct-call tests cover implementation behavior but do not make these screens reachable.

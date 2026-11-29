@@ -311,4 +311,4 @@ Overall, the static analysis shows that the project has a strong testing foundat
 
 ## Run snapshot reconciliation
 
-SonarQube's verified coverage result is recorded as 99.5% in this report. The manually run coverage.py report records 99.4% statements and 100% branches. The screenshots and report retain separate tool/run contexts; use these recorded values and do not substitute the older A01 screenshot's 92.8% failed-gate snapshot for the verified result.
+SonarQube's recorded analysis and the manual coverage.py runs occurred at different commits. Retain Sonar's reported metric in its historical run context. The final coverage.py verification after DEF-006 reports 100% statements (683/683) and 100% branches (120/120). Do not substitute the older A01 92.8% failed-gate snapshot or the pre-fix 99.4% screenshot for the final coverage.py result.

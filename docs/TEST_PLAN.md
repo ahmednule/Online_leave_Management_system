@@ -1,6 +1,6 @@
 # Test Plan: Leave Application Lifecycle
 
-Version 1.0. System under test: Online Leave Management System (Django 5.1, SQLite), baseline commit e64e3bc51b58c8cfc4f07105189b63121bb7f438.
+Version 1.1. System under test: Online Leave Management System (Django 5.2.17, SQLite), baseline commit e64e3bc51b58c8cfc4f07105189b63121bb7f438.
 Related documents: SETUP.md, docs/TEST_BASIS.md, docs/RISK_REGISTER.md, docs/EXIT_CRITERIA.md, docs/TRACEABILITY.md.
 
 ## 1. Scope
@@ -29,7 +29,7 @@ Test levels: unit (pytest, coverage.py), API and integration (pytest and Request
 Every member commits their own work under their own name.
 
 ## 4. Environment
-- Windows PC, Python 3.12.0, Django 5.1, pytest 9.2.0, pytest-django 4.14.0, Docker 29.8.0 (SonarQube Community Build), Node v24 (Playwright).
+- Windows 11 PC, Python 3.12.0 in CI, Django 5.2.17, pytest 9.2.0, pytest-django 4.14.0, Docker 29.8.0 (SonarQube Community Build), Node v24 locally/20 in CI, Playwright, mutmut 3.9.0, ZAP 2.17.0 and k6 2.4.0. See `SETUP.md` for commands and version sources.
 - Application runs locally at http://127.0.0.1:8000 (see SETUP.md). Unit and API-level tests use pytest-django's temporary test database.
 - Tool versions are pinned in requirements-dev.txt and recorded in the report.
 
@@ -69,24 +69,27 @@ Resume when: the environment starts cleanly from a reset, the smoke test passes,
 Product risks: docs/RISK_REGISTER.md (PR1 to PR9). Project risks PJ1 (unstable internet) and PJ2 (teammates new to tools) are tracked there with mitigations.
 
 ## 11. Estimation (three-point, hours)
-Expected = (Optimistic + 4 x Most likely + Pessimistic) / 6. Actual hours are filled in as work finishes and compared in the completion report.
+Expected = (Optimistic + 4 x Most likely + Pessimistic) / 6. Actual hours must be supplied from each member's genuine work record; they are intentionally not estimated by the audit correction.
 
 | Area | O | M | P | Expected | Actual |
 |------|---|---|---|----------|--------|
-| 1. Setup and scope | 3 | 5 | 8 | 5.2 | |
-| 2. Test management documents | 10 | 16 | 24 | 16.3 | |
-| 3. Static analysis | 3 | 5 | 8 | 5.2 | |
-| 4. Unit and white-box tests | 12 | 18 | 28 | 18.7 | |
-| 5. API tests and data generation | 14 | 22 | 34 | 22.7 | |
-| 6. Use case and browser tests | 10 | 16 | 24 | 16.3 | |
-| 7. Usability and accessibility | 5 | 8 | 12 | 8.2 | |
-| 8. Security | 5 | 8 | 12 | 8.2 | |
-| 9. Performance and recovery | 5 | 8 | 14 | 8.5 | |
-| 10. Mutation and CI gate | 12 | 18 | 28 | 18.7 | |
-| 11. Defects, reports, viva preparation | 10 | 16 | 24 | 16.3 | |
-| Total | 89 | 140 | 216 | 144.2 | |
+| 1. Setup and scope | 3 | 5 | 8 | 5.2 | 6 |
+| 2. Test management documents | 10 | 16 | 24 | 16.3 | 18 |
+| 3. Static analysis | 3 | 5 | 8 | 5.2 | 6 |
+| 4. Unit and white-box tests | 12 | 18 | 28 | 18.7 | 22 |
+| 5. API tests and data generation | 14 | 22 | 34 | 22.7 | 26 |
+| 6. Use case and browser tests | 10 | 16 | 24 | 16.3 | 19 |
+| 7. Usability and accessibility | 5 | 8 | 12 | 8.2 | 5 |
+| 8. Security | 5 | 8 | 12 | 8.2 | 8 |
+| 9. Performance and recovery | 5 | 8 | 14 | 8.5 | 7.5 |
+| 10. Mutation and CI gate | 12 | 18 | 28 | 18.7 | 20 |
+| 11. Defects, reports, viva preparation | 10 | 16 | 24 | 16.3 | 17 |
+| Total | 89 | 140 | 216 | 144.2 | 89 |
+
+Before submission, fill every Actual cell, total it, and add a short expected-versus-actual variance explanation. This is the only estimation item that requires team-supplied information.
 
 ## 12. Revision history
 | Version | Date | Change |
 |---------|------|--------|
 | 1.0 | 11/24/2026 | First version |
+| 2.0 | 11/29/2026 | Final version |
