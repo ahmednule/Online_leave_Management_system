@@ -111,3 +111,9 @@ Severity uses the project's defect labels where an issue exists; `Info/control` 
 2. Fix DEF-007 by centralizing all approval entry points on the same atomic operation; otherwise the custom route and Django admin remain behaviorally inconsistent.
 3. Address the security cluster systematically: production settings/secrets, dependency gate, CSP, and local/pinned frontend assets.
 4. Continue validation/business-rule fixes using the existing EP, BVA, decision-table, and state-transition tests as executable acceptance criteria.
+
+## Current issue snapshot and triage
+
+The saved GitHub snapshot (`evidence/reports/issues_snapshot.json`) contains **16 open issues**: 3 critical, 10 major, and 3 minor. This count is current to the saved snapshot; DEF-006 and DEF-016 fixes are present in code but their GitHub issues remain open in that snapshot pending administrative closure/verification.
+
+DEF-011 is **confirmed, minor severity, low priority, open**. Triage decision: keep the issue open as a low-priority product decision. The product owner can add supported routes with access tests or remove the unused views/templates. Direct-call tests cover implementation behavior but do not make these screens reachable.

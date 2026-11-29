@@ -71,3 +71,7 @@ Last updated: 205 passed, 29 xfailed (after the DEF-016 recovery fix was verifie
 | Uncovered lines | Code | Justification |
 |-----------------|------|---------------|
 | users/views.py 484-487 | second half of register | Unreachable until DEF-006 is fixed: registration crashes before these lines. See docs/COVERAGE_JUSTIFICATION.md. |
+
+## Current issue status
+
+The saved GitHub issue snapshot is dated to the assessment and contains 16 open issues (3 critical, 10 major, 3 minor). DEF-006 and DEF-016 have fixes in current code, while their issue records remain open pending closure/verification. DEF-011 is confirmed, minor severity and low priority; keep open as a product decision on routing or removing the unused views. Details are in `docs/DEFECT_ANALYSIS.md`.

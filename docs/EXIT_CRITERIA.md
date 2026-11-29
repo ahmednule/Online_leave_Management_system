@@ -17,3 +17,29 @@ Targets marked "provisional" will be confirmed or adjusted from evidence and the
 - EC1 and EC2 are tied to the two highest risks (PR1 and PR2, both Critical).
 - EC3 is tied to PR5 and PR6, both High.
 - A criterion that is not met is reported as a residual risk in the test completion report, with a release or hold recommendation.
+
+## Actual results and release disposition
+
+| ID | Actual result | Decision |
+|---|---|---|
+| EC1 | Not met. Open high-risk defects remain: DEF-001/002/004/007/009; DEF-006 is fixed in code/tests but its issue remains open. | Fail |
+| EC2 | 99.4% statements (671/675), 100% branches (120/120). Requirements are traced, but the 100% statement target is missed; see coverage justification for the four lines. | Partial / fail target |
+| EC3 | Not met. DEF-005 still records approve/cancel state changes on GET. | Fail |
+| EC4 | Met for tested read-only `/balance/`: four 70-second runs, p95 14.27–96.24 ms, 0% unexpected failures at 1 and 5 VUs. | Pass within tested scope |
+| EC5 | Partial. Apply screen after-fix Lighthouse 100/axe 0; other screens retain findings. | Partial |
+| EC6 | 88.3% (278/315), 9/9 custom operators killed. | Pass against 80% target |
+
+**Release decision: hold** pending high-risk defect closure, coverage-line reconciliation, remaining accessibility work, and branch protection requiring all four CI checks. Full rationale is in `docs/TEST_COMPLETION_REPORT.md`.
+
+## Actual results and release disposition
+
+| ID | Actual result | Decision |
+|---|---|---|
+| EC1 | Not met. Open high-risk defects include DEF-001/002/004/007/009. DEF-006 is fixed in current source/tests but its GitHub issue remains open in the snapshot. | Fail |
+| EC2 | 99.4% statements (671/675), 100% branches (120/120). The strict statement target is missed. The checked-in line-level attribution predates the merged DEF-006 fix; see coverage justification. | Partial / fail target |
+| EC3 | Not met. DEF-005 records approve/cancel state changes on GET. | Fail |
+| EC4 | Met for tested read-only `/balance/`: four 70-second runs, p95 14.27–96.24 ms and 0% unexpected failures at 1 and 5 VUs. | Pass within tested scope |
+| EC5 | Partial. Apply screen after-fix Lighthouse 100/axe 0; other screens retain findings. | Partial |
+| EC6 | 88.3% (278/315), with 9/9 custom operators killed. | Pass against 80% target |
+
+**Release decision: hold** pending high-risk defect closure, completion of remaining accessibility work, and branch protection requiring all four CI checks. See `docs/TEST_COMPLETION_REPORT.md`.

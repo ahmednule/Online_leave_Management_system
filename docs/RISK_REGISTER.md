@@ -17,7 +17,7 @@ Evidence: D = defect already logged, T = confirmed by running the app, S = from 
 | PR7 | Application rejected with an empty reason | 5 | 3 | 15 | High | Decision table (reason present or blank), EP, unit and API tests. | DEF-004, BR4 |
 | PR5 | A normal employee performs admin actions or sees other users' data | 3 | 5 | 15 | High | Access matrix, Playwright role checks (one allowed and one denied per action), API tests with the wrong role. | FR5, FR6 |
 | PR3 | Unexpected input causes a server error (500) instead of a clear message | 4 | 3 | 12 | High | EP with one invalid value per test, API negative tests, error handling review. | DEF-003, T |
-| PR9 | Screens are hard to use with a keyboard or screen reader | 3 | 3 | 9 | Medium | Lighthouse and axe-core on both key screens, one keyboard navigation test. | to be tested |
+| PR9 | Screens are hard to use with a keyboard or screen reader | 3 | 3 | 9 | Medium | Lighthouse and axe-core on both key screens, one keyboard navigation test. | Accessibility report: keyboard flows U1/U2 passed; apply screen after-fix Lighthouse 100 and axe 0; other screens retain axe findings. See `docs/ACCESSIBILITY_REPORT.md`. |
 
 ## Project risks
 

@@ -1,0 +1,18 @@
+# Quality and test documentation
+
+- [Test completion report](TEST_COMPLETION_REPORT.md)
+- [Exit criteria and release decision](EXIT_CRITERIA.md)
+- [Risk register](RISK_REGISTER.md)
+- [Defect analysis, RCAs and Pareto](DEFECT_ANALYSIS.md)
+- [White-box coverage justification](COVERAGE_JUSTIFICATION.md)
+- [Mutation testing report](MUTATION_REPORT.md)
+- [CI and mutation gate evidence](CI_REPORT.md)
+- [AI use record](AI_USE_RECORD.md)
+- [Monitoring snapshot](progress/status-snapshot.md)
+- [Week 01 progress report](progress/week-01.md)
+- [Static analysis](STATIC_ANALYSIS.md)
+- [Accessibility](ACCESSIBILITY_REPORT.md)
+- [API test report](API_TEST_REPORT.md)
+- [Security assessment](SECURITY_ASSESSMENT.md)
+- [Performance and recovery](PERFORMANCE_REPORT.md)
+- [Traceability matrix](TRACEABILITY.md)
