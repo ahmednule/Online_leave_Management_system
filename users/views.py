@@ -480,15 +480,15 @@ def register(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            Profile.objects.create(
-                user=user,
-                first_name=request.POST.get('first_name', ''),
-                last_name=request.POST.get('last_name', ''),
-                email=request.POST.get('email', ''),
-                role=request.POST.get('role', ''),
-                department=request.POST.get('department', '')
-            )
-            LeaveBalance.objects.create(user=user, annual_leave=20, sick_leave=10, other_leave=5)
+            # The post_save signal has already created the Profile and LeaveBalance
+            # for this user, so fill in the profile instead of creating a second one.
+            profile = user.profile
+            profile.first_name = request.POST.get('first_name', '')
+            profile.last_name = request.POST.get('last_name', '')
+            profile.email = request.POST.get('email', '')
+            profile.role = request.POST.get('role', '')
+            profile.department = request.POST.get('department', '')
+            profile.save()
             login(request, user)
             messages.success(request, 'Registration successful! Welcome aboard.')
             return redirect('home')
