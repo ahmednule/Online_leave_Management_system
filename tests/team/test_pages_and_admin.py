@@ -182,7 +182,7 @@ def test_logged_in_user_is_redirected_from_register(employee_client):
     assert employee_client.get("/accounts/register/")["Location"] == "/"
 
 
-@pytest.mark.xfail(strict=True, reason="DEF-006: open defect, see GitHub Issues")
+
 def test_register_creates_account_and_logs_in(leave_types, django_user_model):
     client = Client(raise_request_exception=False)
 
