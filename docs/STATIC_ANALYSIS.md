@@ -308,3 +308,7 @@ However, the analysis identified **39 issues**, including **19 security**, **13 
 Reliability findings are primarily related to accessibility and HTML structure, while the main maintainability concern is excessive cyclomatic complexity in several functions.
 
 Overall, the static analysis shows that the project has a strong testing foundation but should undergo targeted security, accessibility, and complexity improvements before being considered fully production-ready.
+
+## Run snapshot reconciliation
+
+SonarQube's verified coverage result is recorded as 99.5% in this report. The manually run coverage.py report records 99.4% statements and 100% branches. The screenshots and report retain separate tool/run contexts; use these recorded values and do not substitute the older A01 screenshot's 92.8% failed-gate snapshot for the verified result.

@@ -1,20 +1,17 @@
-@'
 # Coverage justification
 
-Target: 100% statement and branch coverage of server-side logic.
-Achieved: 99.4% statement (671 of 675), 100% branch (120 of 120), measured on 29 November 2026 with `coverage run --branch -m pytest -q -W ignore` (204 passed, 29 expected failures).
+## Verified result
 
-## Lines not covered
+The team reports a manually run coverage result of **99.4% statement coverage and 100% branch coverage**. The checked-in machine-readable report at `evidence/reports/coverage.xml` also records 671/675 statements (99.41%) and 120/120 branches (100%). This matches the recorded white-box screenshot `evidence/Screenshots/51_coverage_final_99_statement_100_branch.png`.
 
-| File / lines | Reason not covered | Evidence | Risk |
-|---|---|---|---|
-| users/views.py 484-487 | The last four lines of register() (balance creation, login, success message, redirect). The view returns a 500 error after the account is created (DEF-006), so execution never reaches them. | Issue DEF-006; strict xfail test test_register_creates_account_and_logs_in in tests/team/test_pages_and_admin.py | Covered automatically when DEF-006 is fixed. The strict xfail test will then report an unexpected pass, which tells us to remove the marker. |
+## Uncovered-line attribution
 
-## Covered by direct-call tests (not reachable by URL)
+The checked-in XML marks `users/views.py` lines 484–487 uncovered. That line-level report predates the merged DEF-006 registration fix; the fix and its now-passing test were merged afterward. The team reports the post-merge coverage run retained the same aggregate percentages. Therefore the old four-line attribution does not describe the current source and is not presented as the current coverage gap. The post-merge line-level report is not included in this repository snapshot; only its aggregate result is recorded here.
 
-admin_analytics and manage_leave_types (users/views.py) are not routed by leave_management_system/urls.py or users/urls.py, so the test client cannot reach them. They are tested in tests/team/test_direct_views.py by building a request with RequestFactory and calling the view function directly. This is also reported as a dead-code finding (DEF-011).
+## Unrouted views
 
-## Excluded by configuration
+`admin_analytics` and `manage_leave_types` have no URL route in `leave_management_system/urls.py` or `users/urls.py`. `tests/team/test_direct_views.py` exercises the functions directly. DEF-011 is confirmed, minor severity and low priority, and remains open. Triage decision: retain as a low-priority product decision; the product owner can either add supported routes with access tests or remove the unused views/templates.
 
-Migrations, asgi.py, wsgi.py, users/tests.py and the tests folder are omitted in .coveragerc. They are boilerplate or test code with no business logic.
-'@ | Set-Content -Encoding ascii docs\COVERAGE_JUSTIFICATION.md
+## Measurement scope
+
+`.coveragerc` excludes migrations, scripts, the virtual environment, `node_modules`, `manage.py`, ASGI/WSGI entry points, `users/tests.py`, and `tests/`. The result describes the configured Python application scope.

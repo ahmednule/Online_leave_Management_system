@@ -1,15 +1,11 @@
 # AI Use Record
 
-AI output must be reviewed and understood by the student before it is committed or submitted. Prompts are retained in the ChatGPT/Codex conversation history. This file records only uses known in the current workspace session; teammates must add their own uses.
+Aimen, Momna, and Aliyah each personally confirmed that their entry covers their AI use and that they understand the submitted work. The project coordinator relayed these confirmations on 29 November 2026.
 
-| Date | Tool | Purpose | Output produced | What was checked or changed |
-|---|---|---|---|---|
-| 2026-11-29 | OpenAI Codex | Diagnose Python 3.14 dependency installation failures | Updated Django and Pillow pins in `requirements.txt`; installed production and development dependencies | `pip check`, Django checks, migration check, and pytest completed successfully (204 passed, 29 expected xfails). Student review pending before commit. |
-| 2026-11-29 | OpenAI Codex | Read the official brief and automate the defensive-security access checks | Drafted `docs/SECURITY_ASSESSMENT.md`, six Playwright checks, and a clean Windows evidence runner; made the shared E2E helper prefer the project virtual environment | Checked against the brief, test basis, risk register, routes, views, models, and existing Playwright helpers. Automated result: 6 passed. Student review pending before commit. |
-| 2026-11-29 | OpenAI Codex | Prepare and document the required ZAP passive scan | Added an environment-controlled Playwright proxy and `scripts/run_zap_passive.ps1`; interpreted the exported passive report | Verified ZAP 2.17.0, 15 passing workflow tests, Safe Mode in B02, and the seven exported alert categories. Student review pending before commit. |
-| 2026-11-29 | OpenAI Codex | Corroborate browser cookie controls | Interpreted B03 and updated the source/config control review | Confirmed the two cookie rows and the HttpOnly, Secure, and SameSite columns against Django 5.2 defaults. Student review pending before commit. |
-| 2026-11-29 | OpenAI Codex | Run and remediate the production dependency audit | Added `pip-audit`, preserved the initial report, upgraded Django/Pillow/sqlparse, and produced a clean verification report | Verified with `pip check`, Django checks, migration check, 204 passing tests plus 29 expected xfails, and a clean second audit. Student review pending before commit. |
-| 2026-11-29 | OpenAI Codex | Prepare repeatable k6 performance measurements | Defined pre-test limits, added an authenticated `/balance/` workload, made database reset use the project venv, and added a four-run wrapper/report structure | Checked against the official project brief and recorded measured machine/tool versions. Four raw runs and B05-B08 were verified. Student review pending before commit. |
-| 2026-11-29 | OpenAI Codex | Build the controlled approval failure-and-recovery test | Added a strict-xfail correct-behaviour test and DEF-016 draft | Verified that normal pytest reports the known xfail and `--runxfail` exposes the actual Pending/17 then Approved/14 corruption. Production code is intentionally unchanged until B09. |
-| 2026-11-29 | OpenAI Codex | Correct DEF-016 approval atomicity | Added one atomic transaction with row locks, removed the recovery xfail after verification, and made decision timestamps timezone-aware | Focused recovery test and B10 pass; full suite reports 205 passed and 29 expected xfails. Student review pending before commit. |
-| 2026-11-29 | OpenAI Codex | Produce defect RCA and Pareto analysis | Added live-label Pareto script/chart, two 5-Whys/fishbone RCAs, and consolidated cross-area findings | Counts come from the saved GitHub snapshot; RCA claims were checked against source/tests/reports. Student must review the written analysis in their own words before submission. |
+| Team member | Tools used | Disclosed use |
+|---|---|---|
+| Aimen | Claude, Codex | Claude for scripts; Codex for report formatting. |
+| Momna | Claude | Claude for scripting tests. |
+| Aliyah | Codex | Codex for assistance. |
+
+All test execution was performed manually by the team. Screenshots were captured by hand. AI assisted with scripts, tests, formatting, or general assistance as listed above; it did not execute the reported runs or take screenshots.

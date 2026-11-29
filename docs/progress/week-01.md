@@ -1,40 +1,34 @@
 # Weekly Progress Report: week 01
 
-Period: 21/11/2026 to 26/11/2026
+Period: 21/11/2026 to 26/11/2026. This is the historical week-one snapshot; counts below describe that period, not the final project totals.
 
-## Planned vs actual
-| Area | Planned (expected hours) | Actual hours | Status |
-|------|--------------------------|--------------|--------|
-| 1. Setup and scope | 5.2 | (fill in) | Done |
-| 2. Test management documents | 16.3 | (fill in) | Test basis, risk register, exit criteria, traceability and test plan done. Weekly reports started |
-| 4. Unit and white-box tests | 18.7 | (fill in) | In progress: 101 tests, coverage 47% to 93.6% |
-| 11. Defects (logging) | part of 16.3 | (fill in) | 8 defects logged |
-Not started this week: static analysis, API tests and generator, Playwright, security, performance, mutation and CI.
+## Work recorded
 
-## Work completed
-- Fork, baseline tag, setup and reset scripts, synthetic seed data.
-- Test basis, risk register (9 product, 2 project), exit criteria (6), traceability, test plan.
-- 101 automated tests: 89 passing, 12 expected failures that each point to a logged defect.
-- 8 defects logged in GitHub Issues with severity, priority, status, category and triage decision.
+- Fork, baseline tag, setup and reset scripts, and synthetic seed data.
+- Test basis, initial risk register (9 product and 2 project risks), exit criteria, traceability, and test plan.
+- 101 automated tests: 89 passing, 12 expected failures associated with known defects.
+- 8 defect issues logged by the end of the period.
+- Statement coverage increased from the reported 47% baseline to 93.6% during the week.
 
-## Control actions
-| Problem seen | Action taken |
-|--------------|--------------|
-| pytest collected fewer tests than expected because a test file was saved in the wrong folder (happened twice) | Check the "collected N items" line and the folder listing after adding every test file |
-| Coverage was 47% against a 100% target | Split work into batches by risk, and wrote tests for the leave lifecycle and admin paths first |
-| Unrouted code in views.py cannot be reached by tests | Record it as justified uncovered code instead of testing unreachable code |
-| Internet dropped during pushes | Commit locally first and retry the push |
-| SonarQube not started by the teammate who owns it | Moved test management and unit tests forward; SonarQube set up next |
+Static analysis, API tests and generator, Playwright, security, performance, mutation, and CI were listed as not started at the end of this period. Later results are in the reports linked from `docs/TEST_COMPLETION_REPORT.md`.
 
-## GQM metrics
-Goal: decide whether the leave lifecycle is ready for release (link: docs/EXIT_CRITERIA.md).
+## Control actions recorded
 
-| Question | Metric | Value this week | Reading |
-|----------|--------|-----------------|---------|
-| How many defects are there for the code size? | Defect density = defects / thousand statements | 8 / 0.675 = 11.9 | High. Two defects are linked to the Critical risks (PR1, PR2) |
-| Are all requirements tested? | Requirements coverage = requirements with a test / total | 10 / 10 = 100% | Good, but FR3 is only partly covered |
-| Is the code exercised? | Statement coverage | 93.6% | Remaining gaps are justified unreachable code |
-| Are fixes holding? | Reopen rate = reopened / fixed defects | 0 / 0 (no defect fixed yet) | Not measurable until the first fix pull request |
+| Problem | Action |
+|---|---|
+| Test file saved in the wrong folder, causing fewer collected tests | Check the collection count and folder listing after adding each test file. |
+| Coverage below the 100% target | Work in risk-based batches, starting with lifecycle and admin paths. |
+| Unrouted views not reachable through the test client | Record and directly test unrouted code; retain DEF-011 for product triage. |
+| Internet interruptions | Commit locally and retry remote operations when stable. |
+| SonarQube setup delayed | Continue test management and unit-test work while setup is completed. |
 
-## Next week
-SonarQube metrics and hand-calculated complexity, OpenAPI spec and generator, EP and 3-point boundary tests, decision tables for BR2, state transition tests, first fix pull request.
+## Week-one GQM snapshot
+
+| Question | Metric | Value during week one | Interpretation at the time |
+|---|---|---:|---|
+| Defect density | Defects / thousand statements | 8 / 0.675 = 11.9 | Early snapshot; two defects linked to Critical risks. |
+| Requirements tested | Requirements with a test / total | 10/10 = 100% | FR3 was only partly covered then. |
+| Code exercised | Statement coverage | 93.6% | Early snapshot; later run reported 99.4% statement and 100% branch coverage. |
+| Fixes holding | Reopened / fixed | 0/0 | Not measurable then. |
+
+The planned-versus-actual hours table has been removed. Current issue counts and statuses are summarized in `docs/DEFECT_ANALYSIS.md` from `evidence/reports/issues_snapshot.json`.
