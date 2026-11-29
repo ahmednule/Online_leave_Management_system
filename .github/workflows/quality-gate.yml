@@ -1,0 +1,109 @@
+name: quality-gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - run: coverage run -m pytest -q -W ignore
+      - run: coverage report --fail-under=97
+      - run: coverage xml -o evidence/reports/coverage.xml
+      - uses: actions/upload-artifact@v4
+        with: { name: coverage, path: evidence/reports/coverage.xml }
+
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+
+  mutation:
+    name: mutation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt mutmut
+      - name: Custom business-rule mutants must all be killed
+        run: python scripts/custom_mutants.py
+      - name: Split decorated views so mutmut can mutate them
+        run: python scripts/prep_mutation.py
+      - name: Tests still pass after the split
+        run: pytest -q -W ignore
+      - name: Run mutmut on the four business-rule views
+        run: |
+          mutmut run "users.views.x_apply_body__*" "users.views.x_cancel_leave_body__*" \
+                     "users.views.x_admin_approve_leave_body__*" "users.views.x_admin_reject_leave_body__*"
+      - run: mutmut export-cicd-stats
+      - name: Enforce the minimum mutation score
+        run: python scripts/check_mutation.py 80
+
+  sonar:
+    name: sonar
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SONAR_URL: http://localhost:9000
+      PROJECT_KEY: online-leave-management-system
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        with: { name: coverage, path: evidence/reports }
+      - name: Start SonarQube
+        run: |
+          sudo sysctl -w vm.max_map_count=524288
+          docker run -d --name sonarqube -p 9000:9000 \
+            -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true sonarqube:community
+      - name: Wait until SonarQube is up
+        run: |
+          for i in $(seq 1 90); do
+            if curl -s "$SONAR_URL/api/system/status" | grep -q '"status":"UP"'; then exit 0; fi
+            sleep 5
+          done
+          docker logs sonarqube | tail -50
+          exit 1
+      - name: Create project, quality gate and token
+        id: setup
+        run: |
+          set -e
+          A="-u admin:admin"
+          G="$SONAR_URL/api/qualitygates"
+          curl -sf $A -X POST "$SONAR_URL/api/projects/create?project=$PROJECT_KEY&name=$PROJECT_KEY"
+          curl -sf $A -X POST "$G/create?name=ci-gate"
+          curl -sf $A -X POST "$G/create_condition?gateName=ci-gate&metric=coverage&op=LT&error=90"
+          curl -sf $A -X POST "$G/create_condition?gateName=ci-gate&metric=duplicated_lines_density&op=GT&error=5"
+          curl -sf $A -X POST "$G/create_condition?gateName=ci-gate&metric=sqale_rating&op=GT&error=1"
+          curl -sf $A -X POST "$G/select?gateName=ci-gate&projectKey=$PROJECT_KEY"
+          TOKEN=$(curl -sf $A -X POST "$SONAR_URL/api/user_tokens/generate?name=ci" | python3 -c "import sys,json;print(json.load(sys.stdin)['token'])")
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+      - name: Analyse and wait for the quality gate
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ steps.setup.outputs.token }}
+          SONAR_HOST_URL: http://localhost:9000
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300
