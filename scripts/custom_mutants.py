@@ -116,4 +116,4 @@ if __name__ == "__main__":
     applied = sum(1 for r in results if r[2] != "NOT-APPLIED")
     print("=" * 100)
     print(f"Killed {killed} / {applied} applied custom mutants")
-    sys.exit(1 if applied != len(results) else 0)
+    sys.exit(0 if killed == len(results) else 1)
