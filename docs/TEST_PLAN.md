@@ -22,14 +22,16 @@ Test levels: unit (pytest, coverage.py), API and integration (pytest and Request
 ## 3. Roles and ownership
 | Area | Owner | Responsibilities |
 |------|-------|------------------|
-| 1 | Momna Khan | SonarQube, white-box unit tests, mutation testing, CI quality gate |
-| 2 | Aimen Tasneem | API testing, OpenAPI spec, test data generator |
-| 3 | Aliyah Ashraf | Use case tests, usability and accessibility, security, performance |
+| 1 (static analysis, white-box) | Momna Khan | SonarQube metrics, cyclomatic comparison, white-box unit tests, MCC and MC/DC |
+| 1 (mutation, CI) | Aimen Tasneem | Mutation testing and custom operators, CI quality gate, fix pull request, blocked pull request |
+| 2 | Momna Khan | OpenAPI spec, test data generator, API and integration tests |
+| 3 (use cases, usability) | Momna Khan | Use case specification and Playwright tests, usability and accessibility |
+| 3 (security, performance) | Aliyah Ashraf | Defensive security, performance and recovery, defect root cause analysis, Pareto |
 | Shared | All | Test plan, risk register, traceability, defect log, progress reports, final report |
 Every member commits their own work under their own name.
 
 ## 4. Environment
-- Windows PC, Python 3.12.0, Django 5.1, pytest 9.2.0, pytest-django 4.14.0, Docker 29.8.0 (SonarQube Community Build), Node v24 (Playwright).
+- Windows 11 PC, Python 3.12.0, Django 5.2.17, pytest 9.2.0, pytest-django 4.14.0, coverage.py 7.17.5, Docker 29.8.0 (SonarQube Community Build), Node v24.21.0 and Playwright 1.65.1, mutmut 3.9.0 (Ubuntu on WSL2), ZAP 2.17.0, k6 2.4.0, Lighthouse 13.5.0. Full list with purposes: SETUP.md.
 - Application runs locally at http://127.0.0.1:8000 (see SETUP.md). Unit and API-level tests use pytest-django's temporary test database.
 - Tool versions are pinned in requirements-dev.txt and recorded in the report.
 
