@@ -7,7 +7,9 @@ from django.urls import reverse
 from django.http import Http404, HttpResponse
 from django.core.mail import send_mail
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.db import transaction
 from django.db.models import Q, Count, Avg
+from django.utils import timezone
 from datetime import datetime
 from .models import LeaveType, LeaveApplication, Notification, LeaveBalance, Profile, Notice, Awards
 from .forms import ProfileForm, ContactForm
@@ -233,33 +235,38 @@ def admin_approve_leave(request, leave_id):
     if not request.user.is_superuser:
         raise Http404('You do not have permission to perform this action.')
 
-    leave_application = get_object_or_404(LeaveApplication, id=leave_id)
-    if leave_application.status != 'Pending':
-        messages.error(request, 'This leave application has already been processed.')
-        return redirect(reverse('admin_view_leaves'))
+    with transaction.atomic():
+        leave_application = get_object_or_404(
+            LeaveApplication.objects.select_for_update(), id=leave_id
+        )
+        if leave_application.status != 'Pending':
+            messages.error(request, 'This leave application has already been processed.')
+            return redirect(reverse('admin_view_leaves'))
 
-    duration = leave_application.duration
-    leave_type_name = leave_application.leave_type.name.lower()
+        duration = leave_application.duration
+        leave_type_name = leave_application.leave_type.name.lower()
 
-    leave_balance, _ = LeaveBalance.objects.get_or_create(user=leave_application.user)
+        leave_balance, _ = LeaveBalance.objects.select_for_update().get_or_create(
+            user=leave_application.user
+        )
 
-    if 'annual' in leave_type_name:
-        leave_balance.annual_leave = max(0, leave_balance.annual_leave - duration)
-    elif 'sick' in leave_type_name:
-        leave_balance.sick_leave = max(0, leave_balance.sick_leave - duration)
-    else:
-        leave_balance.other_leave = max(0, leave_balance.other_leave - duration)
-    leave_balance.save()
+        if 'annual' in leave_type_name:
+            leave_balance.annual_leave = max(0, leave_balance.annual_leave - duration)
+        elif 'sick' in leave_type_name:
+            leave_balance.sick_leave = max(0, leave_balance.sick_leave - duration)
+        else:
+            leave_balance.other_leave = max(0, leave_balance.other_leave - duration)
+        leave_balance.save()
 
-    leave_application.status = 'Approved'
-    leave_application.approved_by = request.user
-    leave_application.approved_at = datetime.now()
-    leave_application.save()
+        leave_application.status = 'Approved'
+        leave_application.approved_by = request.user
+        leave_application.approved_at = timezone.now()
+        leave_application.save()
 
-    Notification.objects.create(
-        user=leave_application.user,
-        message=f'Your leave application for {leave_application.leave_type.name} from {leave_application.start_date} to {leave_application.end_date} has been approved.'
-    )
+        Notification.objects.create(
+            user=leave_application.user,
+            message=f'Your leave application for {leave_application.leave_type.name} from {leave_application.start_date} to {leave_application.end_date} has been approved.'
+        )
 
     try:
         send_mail(
@@ -300,7 +307,7 @@ def admin_reject_leave(request, leave_id):
     leave_application.status = 'Rejected'
     leave_application.rejection_reason = rejection_reason
     leave_application.rejected_by = request.user
-    leave_application.rejected_at = datetime.now()
+    leave_application.rejected_at = timezone.now()
     leave_application.save()
 
     Notification.objects.create(
@@ -473,15 +480,15 @@ def register(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            Profile.objects.create(
-                user=user,
-                first_name=request.POST.get('first_name', ''),
-                last_name=request.POST.get('last_name', ''),
-                email=request.POST.get('email', ''),
-                role=request.POST.get('role', ''),
-                department=request.POST.get('department', '')
-            )
-            LeaveBalance.objects.create(user=user, annual_leave=20, sick_leave=10, other_leave=5)
+            # The post_save signal has already created the Profile and LeaveBalance
+            # for this user, so fill in the profile instead of creating a second one.
+            profile = user.profile
+            profile.first_name = request.POST.get('first_name', '')
+            profile.last_name = request.POST.get('last_name', '')
+            profile.email = request.POST.get('email', '')
+            profile.role = request.POST.get('role', '')
+            profile.department = request.POST.get('department', '')
+            profile.save()
             login(request, user)
             messages.success(request, 'Registration successful! Welcome aboard.')
             return redirect('home')

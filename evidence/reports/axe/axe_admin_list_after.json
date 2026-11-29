@@ -1,0 +1,24 @@
+{
+  "screen": "admin_list",
+  "url": "http://127.0.0.1:8000/leaves/admin/",
+  "label": "after",
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "elements": [
+        "a[target=\"_blank\"] > span",
+        ".page-header > div > p"
+      ]
+    },
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "elements": [
+        "html"
+      ]
+    }
+  ]
+}

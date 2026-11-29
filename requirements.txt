@@ -1,6 +1,6 @@
 asgiref==3.8.1
-Django==5.1
+Django==5.2.17
 django-jazzmin==3.0.0
-pillow==10.4.0
-sqlparse==0.5.1
+Pillow==13.0.0
+sqlparse==0.6.0
 tzdata==2024.1

@@ -1,0 +1,25 @@
+{
+  "screen": "detail",
+  "url": "http://127.0.0.1:8000/leave/5/",
+  "label": "after",
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "elements": [
+        ".page-header > div:nth-child(1) > .text-secondary",
+        ".btn-outline-secondary",
+        ".btn-outline-danger"
+      ]
+    },
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "elements": [
+        "html"
+      ]
+    }
+  ]
+}

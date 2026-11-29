@@ -1,2 +1,11 @@
 django_judy/
 venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+test-results/node_modules/
+test-results/
