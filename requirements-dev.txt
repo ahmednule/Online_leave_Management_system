@@ -4,3 +4,5 @@ pytest-django
 coverage
 pyyaml
 requests
+pip-audit
+matplotlib
