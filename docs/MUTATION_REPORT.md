@@ -1,6 +1,6 @@
 # Mutation Testing Report
 
-**Project:** Online Leave Management System (Django 5.1, SQLite)
+**Project:** Online Leave Management System (Django 5.2.17, SQLite)
 **Course task:** SE3002 Software Quality Engineering, final project, mutation analysis
 **Code under mutation:** `apply`, `cancel_leave`, `admin_approve_leave`, `admin_reject_leave` in `users/views.py`
 **Tools:** mutmut 3 (generic operators), `scripts/custom_mutants.py` (business-rule operators), pytest
@@ -88,7 +88,7 @@ mutmut export-cicd-stats
 
 The JSON from `mutmut export-cicd-stats` shows `total: 467`. The extra 152 mutants belong to the discarded first run (`register`, `user_login`, `user_logout`); they were never checked in this run and are excluded from the score.
 
-Evidence: `evidence/Screenshots/A05_mutation_baseline.png`.
+Evidence: `evidence/screenshots/A05_mutation_baseline.png`.
 
 ---
 
@@ -131,7 +131,7 @@ Why five survived at first:
 * `clamp_*_removed`: no test approved a leave longer than the remaining balance, so `max(0, ...)` never changed an outcome.
 * `overlap_end_gte_to_gt`: no test applied for a leave that starts exactly on the last day of an existing pending leave.
 
-Evidence: `evidence/Screenshots/A06_mutation_custom.png` (4 / 9, before the new tests).
+Evidence: `evidence/screenshots/A06_mutation_custom.png` (4 / 9, before the new tests).
 
 ---
 
@@ -217,11 +217,11 @@ Final score per function:
 | `admin_approve_leave` | 84 / 95 | 88.4 % |
 | `admin_reject_leave` | 74 / 90 | 82.2 % |
 
-Custom operators: **9 / 9 killed** (was 4 / 9). Full suite: 233 passed, 29 xfailed.
+Custom operators: **9 / 9 killed** (was 4 / 9). At the final mutation run, the suite reported 233 passed and 29 xfailed; current main reports 235 passed and 28 xfailed after DEF-006 was fixed.
 
 The score rose by 15.9 points. The mutants that were easiest to kill were weak assertions on flash messages, saved fields and email content, where a test already ran the line but never checked its result. The weakest area is `admin_reject_leave`, mainly because of the email block and the DEF-004 default value. The remaining survivors fall into three groups: message and email details that need direct-call or mocked-call assertions, one equivalent mutant, and three on the DEF-004 path.
 
-Evidence: `evidence/Screenshots/A07_mutation_final.png`.
+Evidence: `evidence/screenshots/A07_mutation_final.png`.
 
 ---
 
@@ -237,7 +237,7 @@ Evidence: `evidence/Screenshots/A07_mutation_final.png`.
 
 ## 9. Reproduction
 
-1. Windows: `pytest -q -W ignore` (all tests pass, 29 xfailed).
+1. Windows: `pytest -q -W ignore` (current result: 235 passed, 28 xfailed).
 2. Ubuntu (WSL): `~/sync.sh`, `python ~/prep_mutation.py`, then the `mutmut run` command from section 2.2.
 3. `mutmut export-cicd-stats` and read `mutants/mutmut-cicd-stats.json`.
 4. Windows: `python scripts\custom_mutants.py`.

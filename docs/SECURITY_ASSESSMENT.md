@@ -109,7 +109,7 @@ The initial audit reported 144 advisory rows across three packages. Some IDs app
 | Pillow 12.0.0 | 79 rows, 61 unique advisory IDs; later fixes required 13.0.0 | Malformed image processing could affect confidentiality, integrity, or availability if untrusted images are processed. The reviewed leave workflows do not currently expose an image upload, which reduces present reachability but does not justify retaining a vulnerable direct dependency | Upgraded to Pillow 13.0.0, verified the Python 3.14 wheel, reran tests, and verified a clean audit | PR8 |
 | sqlparse 0.5.1 | 10 rows, 6 unique advisory IDs; fixes included 0.5.4 and 0.6.0 | Vulnerable SQL formatting/parsing paths could consume excessive resources or mishandle crafted input where invoked by framework tooling | Upgraded to sqlparse 0.6.0, reran tests, and verified a clean audit | PR8 |
 
-Verification after correction: `pip check` found no broken requirements; Django reported no system or migration issues; pytest reported 204 passed and 29 expected xfails; `pip-audit -r requirements.txt` reported no known vulnerabilities.
+Verification after correction: `pip check` found no broken requirements; Django reported no system or migration issues; the final pytest run reported 235 passed and 28 expected xfails; `pip-audit -r requirements.txt` reported no known vulnerabilities.
 
 ## Finding triage and issue tracking
 

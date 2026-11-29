@@ -3,7 +3,7 @@
 Scoring: Likelihood (L) 1-5 x Impact (I) 1-5 = Score.
 Levels: Low 1-5, Medium 6-11, High 12-19, Critical 20-25.
 Higher level means more techniques and deeper coverage (see Approach column).
-Evidence: D = defect already logged, T = confirmed by running the app, S = from source review, to be tested.
+Evidence: D = defect already logged, T = confirmed by running the app, S = from source review. The residual-risk table records the state after testing on 29 November 2026.
 
 ## Product risks
 
@@ -25,3 +25,19 @@ Evidence: D = defect already logged, T = confirmed by running the app, S = from 
 |----|------|---|---|-------|-------|------------|
 | PJ1 | Unstable internet interrupts pushes, installs and Docker downloads (seen during this project) | 4 | 3 | 12 | High | Commit locally often and push when the connection is stable. Download Docker images early. |
 | PJ2 | Teammates are new to the tools or unavailable, so areas slip behind schedule | 3 | 4 | 12 | High | Weekly progress report. Each member owns one area from the start. Shared documents are started early. |
+
+## Residual risk after testing
+
+| ID | Original | Evidence and current condition | Open defects | Residual | Disposition |
+|----|----------|--------------------------------|--------------|----------|-------------|
+| PR1 | Critical | DEF-016 rollback/retry is fixed. Over-balance leave and Django-admin approval parity remain wrong. | DEF-002, DEF-007 | High | Release blocker; retain automated regression and centralize approval logic. |
+| PR2 | Critical | EP and 3-point BVA confirm reversed dates and over-balance leave are accepted. | DEF-001, DEF-002 | High | Release blocker; add server-side validation and rerun BVA. |
+| PR3 | High | Registration failure was fixed, but malformed dates and missing profile template still produce errors. | DEF-003, DEF-008 | Medium | Fix before general release; negative tests remain xfail. |
+| PR4 | High | Pending overlap cases pass, but approved and partial overlaps bypass the rule. | DEF-009 | High | Release blocker; correct interval/status logic and rerun decision table. |
+| PR5 | High | Six automated access decisions passed across employee/admin roles. | None | Low | Accepted for tested actions; keep access tests in CI. |
+| PR6 | High | Approve and cancel still change state on a plain GET request. | DEF-005 | High | Release blocker; require POST plus CSRF and rerun access tests. |
+| PR7 | High | Empty rejection reason is accepted. | DEF-004 | High | Release blocker; validate non-empty reason. |
+| PR8 | High | Dependency advisories were fixed, but secret/DEBUG, CSP, SRI and response-hardening findings remain. | DEF-010, DEF-012, DEF-013, DEF-014 | High | Release blocker for production deployment; harden configuration and assets. |
+| PR9 | Medium | Keyboard checks passed and apply screen is fixed to Lighthouse 100/axe 0; other screens retain documented findings. | Accessibility findings | Medium | Accept only for the assessed fixed-screen criterion; remediate remaining screens later. |
+| PJ1 | High | Local commits allowed progress during unstable internet; remote operations still depend on connectivity. | N/A | Medium | Commit locally, retain installers/caches, and push during stable periods. |
+| PJ2 | High | All areas have evidence, but documentation inconsistencies and incomplete personal records required late correction. | N/A | Medium | Owners must review their areas and rehearse reruns before submission/viva. |

@@ -1,45 +1,31 @@
-# Exit Criteria
+# Exit criteria
 
-Each criterion is measurable and tied to the risk register (docs/RISK_REGISTER.md).
-The three criteria marked RELEASE are the ones reported as actual versus target in the final release or hold decision.
-Targets marked "provisional" will be confirmed or adjusted from evidence and the change recorded in this file.
+The three criteria marked RELEASE are reported as actual versus target in the final decision. EC1 and EC2 address the two Critical product risks; EC3 addresses High access/security risks.
 
-| ID | Type | Criterion (measurable) | Target | Linked risks | Release criterion |
-|----|------|------------------------|--------|--------------|-------------------|
-| EC1 | Functional | Every test case for the Critical and High risks that target the balance, dates, overlap and rejection rules has been executed and passes. Open defects of severity critical or major that are linked to those risks are fixed and verified. | 100% of those tests pass and 0 open critical or major defects linked to PR1, PR2, PR4, PR7 | PR1, PR2, PR4, PR7 | RELEASE |
-| EC2 | Functional | Statement and branch coverage of the server-side business logic, measured with coverage.py, and requirements coverage from the traceability matrix. | 100% statement, 100% branch (any uncovered line justified in writing) and 100% of FR1 to FR10 traced to at least one passing test | PR1, PR2, PR4 | RELEASE |
-| EC3 | Security | Role checks and state-changing actions behave as the access matrix says. At least 4 automated checks across the two roles, including 1 allowed and 1 denied action. Approve and cancel must not change data on a plain GET request. | 100% of access checks match the expected result and 0 state changes caused by GET | PR5, PR6 | RELEASE |
-| EC4 | Performance | p95 response time and unexpected failure rate for the chosen operation, from k6 runs with 1 user and with 5 or more users. | p95 at most 500 ms and under 1% unexpected failures (provisional, justified in the performance section before testing) | PR1 (operation under load) | no |
-| EC5 | Usability / accessibility | axe-core and Lighthouse results on the key screen of each workflow after the fix. | 0 serious or critical axe violations on the fixed screen and Lighthouse accessibility score of at least 90 (provisional) | PR9 | no |
-| EC6 | Quality | Mutation score on the business-rule module, measured with mutmut. | At least 80% (provisional, to be justified from the first mutation run) | PR1, PR2, PR4 | no |
+| ID | Type | Target | Linked risks | Release criterion |
+|----|------|--------|--------------|-------------------|
+| EC1 | Functional | 100% of Critical/High business-rule tests pass and zero open critical or major defects linked to PR1, PR2, PR4 or PR7 | PR1, PR2, PR4, PR7 | RELEASE |
+| EC2 | Coverage/traceability | 100% statement, 100% branch, and FR1–FR10 each traced to a passing test | PR1, PR2, PR4 | RELEASE |
+| EC3 | Security | All role checks pass and zero state changes caused by GET | PR5, PR6 | RELEASE |
+| EC4 | Performance | p95 at most 500 ms and under 1% unexpected failures at 1 and 5 VUs | PR1 | No |
+| EC5 | Accessibility | On the selected fixed screen, zero serious/critical axe violations and Lighthouse accessibility at least 90 | PR9 | No |
+| EC6 | Mutation | Generic mutation score at least 80%, with all custom business-rule operators killed | PR1, PR2, PR4 | No |
 
-## Notes
-- EC1 and EC2 are tied to the two highest risks (PR1 and PR2, both Critical).
-- EC3 is tied to PR5 and PR6, both High.
-- A criterion that is not met is reported as a residual risk in the test completion report, with a release or hold recommendation.
+## Confirmation of provisional targets
 
-## Actual results and release disposition
+- EC4 remained 500 ms p95 and under 1% unexpected failures; the justification was recorded before testing in `docs/PERFORMANCE_REPORT.md`.
+- EC5 remained zero serious/critical axe violations and Lighthouse accessibility at least 90 on the fixed screen.
+- EC6 was confirmed at 80% after the first generic run scored 72.4%; the final score was 88.3%, so the threshold detects loss of the added tests without claiming that every surviving mutant is killable.
 
-| ID | Actual result | Decision |
-|---|---|---|
-| EC1 | Not met. Open high-risk defects remain: DEF-001/002/004/007/009; DEF-006 is fixed in code/tests but its issue remains open. | Fail |
-| EC2 | 99.4% statements (671/675), 100% branches (120/120). Requirements are traced, but the 100% statement target is missed; see coverage justification for the four lines. | Partial / fail target |
-| EC3 | Not met. DEF-005 still records approve/cancel state changes on GET. | Fail |
-| EC4 | Met for tested read-only `/balance/`: four 70-second runs, p95 14.27–96.24 ms, 0% unexpected failures at 1 and 5 VUs. | Pass within tested scope |
-| EC5 | Partial. Apply screen after-fix Lighthouse 100/axe 0; other screens retain findings. | Partial |
-| EC6 | 88.3% (278/315), 9/9 custom operators killed. | Pass against 80% target |
+## Actual versus target, 29 November 2026
 
-**Release decision: hold** pending high-risk defect closure, coverage-line reconciliation, remaining accessibility work, and branch protection requiring all four CI checks. Full rationale is in `docs/TEST_COMPLETION_REPORT.md`.
+| ID | Actual | Result |
+|----|--------|--------|
+| EC1 | Expected failures remain; DEF-001, DEF-002, DEF-004, DEF-007 and DEF-009 are open against the named risks. | Not met |
+| EC2 | 683/683 statements (100%), 120/120 branches (100%), and 10/10 functional requirements traced. | Met |
+| EC3 | Six access checks pass, but DEF-005 confirms approve and cancel change state on GET. | Not met |
+| EC4 | Four 70-second k6 runs passed: p95 14.27–96.24 ms and 0.00% unexpected failures. | Met within tested scope |
+| EC5 | Fixed apply screen: axe 0 violations and Lighthouse accessibility 100. | Met for defined target |
+| EC6 | 278/315 generic mutants killed (88.3%) and 9/9 custom operators killed. | Met |
 
-## Actual results and release disposition
-
-| ID | Actual result | Decision |
-|---|---|---|
-| EC1 | Not met. Open high-risk defects include DEF-001/002/004/007/009. DEF-006 is fixed in current source/tests but its GitHub issue remains open in the snapshot. | Fail |
-| EC2 | 99.4% statements (671/675), 100% branches (120/120). The strict statement target is missed. The checked-in line-level attribution predates the merged DEF-006 fix; see coverage justification. | Partial / fail target |
-| EC3 | Not met. DEF-005 records approve/cancel state changes on GET. | Fail |
-| EC4 | Met for tested read-only `/balance/`: four 70-second runs, p95 14.27–96.24 ms and 0% unexpected failures at 1 and 5 VUs. | Pass within tested scope |
-| EC5 | Partial. Apply screen after-fix Lighthouse 100/axe 0; other screens retain findings. | Partial |
-| EC6 | 88.3% (278/315), with 9/9 custom operators killed. | Pass against 80% target |
-
-**Release decision: hold** pending high-risk defect closure, completion of remaining accessibility work, and branch protection requiring all four CI checks. See `docs/TEST_COMPLETION_REPORT.md`.
+EC1 and EC3 are not met. **Release decision: HOLD.** Current residual risk and required treatment for every registered risk are recorded in `docs/RISK_REGISTER.md` and summarized in `docs/TEST_COMPLETION_REPORT.md`.

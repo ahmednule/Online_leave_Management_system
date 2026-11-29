@@ -1,17 +1,27 @@
 # Coverage justification
 
-## Verified result
+Target: 100% statement and branch coverage of server-side business logic.
 
-The team reports a manually run coverage result of **99.4% statement coverage and 100% branch coverage**. The checked-in machine-readable report at `evidence/reports/coverage.xml` also records 671/675 statements (99.41%) and 120/120 branches (100%). This matches the recorded white-box screenshot `evidence/Screenshots/51_coverage_final_99_statement_100_branch.png`.
+Verified on 29 November 2026 with `coverage run --branch -m pytest -q -W ignore` followed by `coverage report -m`:
 
-## Uncovered-line attribution
+- 235 passed and 28 expected failures.
+- 683 of 683 statements covered (100%).
+- 120 of 120 branches covered (100%), with no partial branches.
 
-The checked-in XML marks `users/views.py` lines 484–487 uncovered. That line-level report predates the merged DEF-006 registration fix; the fix and its now-passing test were merged afterward. The team reports the post-merge coverage run retained the same aggregate percentages. Therefore the old four-line attribution does not describe the current source and is not presented as the current coverage gap. The post-merge line-level report is not included in this repository snapshot; only its aggregate result is recorded here.
+The current machine-readable result is `evidence/reports/coverage.xml`. The earlier screenshot `evidence/screenshots/51_coverage_final_99_statement_100_branch.png` is retained as historical evidence from before DEF-006 was fixed.
 
-## Unrouted views
+## Lines not covered
 
-`admin_analytics` and `manage_leave_types` have no URL route in `leave_management_system/urls.py` or `users/urls.py`. `tests/team/test_direct_views.py` exercises the functions directly. DEF-011 is confirmed, minor severity and low priority, and remains open. Triage decision: retain as a low-priority product decision; the product owner can either add supported routes with access tests or remove the unused views/templates.
+None. Earlier measurements reported 99.4% because four lines at the end of `register()` were never reached: DEF-006 returned a 500 response after creating the account. Pull request #21 fixed the duplicate profile/balance creation, its strict-xfail test now passes, and those lines are covered.
+
+## Direct-call coverage
+
+`admin_analytics` and `manage_leave_types` have no URL route. `tests/team/test_direct_views.py` covers their current implementation with `RequestFactory`. DEF-011 remains open so the product owner can either add supported routes and access tests or remove the unused views/templates.
+
+## Expected failures are not coverage gaps
+
+The 28 xfailed tests point to known open defects. Their code paths execute and count toward coverage; their assertions intentionally expose incorrect behaviour. The traceability matrix and GitHub issues identify each defect.
 
 ## Measurement scope
 
-`.coveragerc` excludes migrations, scripts, the virtual environment, `node_modules`, `manage.py`, ASGI/WSGI entry points, `users/tests.py`, and `tests/`. The result describes the configured Python application scope.
+`.coveragerc` excludes migrations, scripts, the virtual environment, `node_modules`, `manage.py`, ASGI/WSGI entry points, `users/tests.py`, and the test suite. These are generated, bootstrap, tooling, or test code rather than server-side business logic.

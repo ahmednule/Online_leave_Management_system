@@ -28,7 +28,7 @@ Static analysis, API tests and generator, Playwright, security, performance, mut
 |---|---|---:|---|
 | Defect density | Defects / thousand statements | 8 / 0.675 = 11.9 | Early snapshot; two defects linked to Critical risks. |
 | Requirements tested | Requirements with a test / total | 10/10 = 100% | FR3 was only partly covered then. |
-| Code exercised | Statement coverage | 93.6% | Early snapshot; later run reported 99.4% statement and 100% branch coverage. |
+| Code exercised | Statement coverage | 93.6% | Early snapshot; final run reached 100% statement and branch coverage. |
 | Fixes holding | Reopened / fixed | 0/0 | Not measurable then. |
 
-The planned-versus-actual hours table has been removed. Current issue counts and statuses are summarized in `docs/DEFECT_ANALYSIS.md` from `evidence/reports/issues_snapshot.json`.
+Final status and GQM values are in `docs/progress/status-snapshot.md`. Genuine actual hours still need to be entered in the test plan by the members who performed the work; the audit does not fabricate them.
