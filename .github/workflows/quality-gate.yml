@@ -1,6 +1,8 @@
 name: quality-gate
 
 on:
+  push:
+    branches: ["**"]
   pull_request:
     branches: [main]
 
