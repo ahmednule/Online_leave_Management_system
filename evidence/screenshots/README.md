@@ -70,3 +70,4 @@ All screenshots were taken by a project member on their own screen and are not e
 | A07_mutation_final.png | mutmut final run: 278 killed, 37 survived, score 88.3% | Mutation analysis |
 | A08_branch_protection.png | Branch protection rule on main: pull request required, status check Unit and API tests with coverage required | CI quality gate |
 | A12_sonar_early_run_new_code_failed.jpg | Early SonarQube run: new-code gate Failed, 0.0% coverage on new lines, complexity issues in scripts | Static analysis (SonarQube) |
+| 53_coverage_final_100_statement_100_branch.png | Terminal: 235 passed, 28 xfailed and the coverage table (100% statement, 100% branch) after the DEF-006 fix | White-box unit testing |
