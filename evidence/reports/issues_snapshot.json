@@ -1,0 +1,610 @@
+[
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnc7dA",
+        "name": "severity: critical",
+        "description": "",
+        "color": "b60205"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnfCUQ",
+        "name": "cat: data-integrity",
+        "description": "",
+        "color": "f1e746"
+      }
+    ],
+    "number": 19,
+    "state": "OPEN",
+    "title": "DEF-016: Approval is not atomic: a failed write leaves the balance deducted and a retry deducts again",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/19"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnezbg",
+        "name": "cat: security",
+        "description": "",
+        "color": "7fd08d"
+      }
+    ],
+    "number": 18,
+    "state": "OPEN",
+    "title": "DEF-015: Production dependency pins contained known vulnerabilities",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/18"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndsQA",
+        "name": "severity: minor",
+        "description": "",
+        "color": "a1a961"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd8LA",
+        "name": "priority: medium",
+        "description": "",
+        "color": "0642e0"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnezbg",
+        "name": "cat: security",
+        "description": "",
+        "color": "7fd08d"
+      }
+    ],
+    "number": 17,
+    "state": "OPEN",
+    "title": "DEF-014: Development/static responses disclose server details and lack consistent nosniff protection",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/17"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnezbg",
+        "name": "cat: security",
+        "description": "",
+        "color": "7fd08d"
+      }
+    ],
+    "number": 16,
+    "state": "OPEN",
+    "title": "DEF-013: Third-party resources are loaded without complete subresource integrity protection",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/16"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnezbg",
+        "name": "cat: security",
+        "description": "",
+        "color": "7fd08d"
+      }
+    ],
+    "number": 15,
+    "state": "OPEN",
+    "title": "DEF-012: Content Security Policy header is not set",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/15"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndsQA",
+        "name": "severity: minor",
+        "description": "",
+        "color": "a1a961"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneDtg",
+        "name": "priority: low",
+        "description": "",
+        "color": "4e6cbd"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADFqzzvg",
+        "name": "cat: functionality",
+        "description": "",
+        "color": "17e5ce"
+      }
+    ],
+    "number": 11,
+    "state": "OPEN",
+    "title": "DEF-011: admin_analytics and manage_leave_types are unreachable (dead code)",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/11"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnc7dA",
+        "name": "severity: critical",
+        "description": "",
+        "color": "b60205"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnezbg",
+        "name": "cat: security",
+        "description": "",
+        "color": "7fd08d"
+      }
+    ],
+    "number": 10,
+    "state": "OPEN",
+    "title": "DEF-010: Django SECRET_KEY is committed and DEBUG is enabled",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/10"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneskQ",
+        "name": "cat: business-rule",
+        "description": "",
+        "color": "66c8d5"
+      }
+    ],
+    "number": 9,
+    "state": "OPEN",
+    "title": "DEF-009: Overlap check ignores Approved leave and partial overlaps",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/9"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndsQA",
+        "name": "severity: minor",
+        "description": "",
+        "color": "a1a961"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneDtg",
+        "name": "priority: low",
+        "description": "",
+        "color": "4e6cbd"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADFqzzvg",
+        "name": "cat: functionality",
+        "description": "",
+        "color": "17e5ce"
+      }
+    ],
+    "number": 8,
+    "state": "OPEN",
+    "title": "DEF-008: /update_profile/ and /update_contact/ crash because the template is missing",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/8"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnc7dA",
+        "name": "severity: critical",
+        "description": "",
+        "color": "b60205"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneskQ",
+        "name": "cat: business-rule",
+        "description": "",
+        "color": "66c8d5"
+      }
+    ],
+    "number": 7,
+    "state": "OPEN",
+    "title": "DEF-007: Approving through the Django admin does not deduct the leave balance",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/7"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd8LA",
+        "name": "priority: medium",
+        "description": "",
+        "color": "0642e0"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnfCUQ",
+        "name": "cat: data-integrity",
+        "description": "",
+        "color": "f1e746"
+      }
+    ],
+    "number": 6,
+    "state": "OPEN",
+    "title": "DEF-006: Registration returns 500 after creating the account",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/6"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnezbg",
+        "name": "cat: security",
+        "description": "",
+        "color": "7fd08d"
+      }
+    ],
+    "number": 5,
+    "state": "OPEN",
+    "title": "DEF-005: Approve and cancel change data on a plain GET request",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/5"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneskQ",
+        "name": "cat: business-rule",
+        "description": "",
+        "color": "66c8d5"
+      }
+    ],
+    "number": 4,
+    "state": "OPEN",
+    "title": "DEF-004: Leave application can be rejected with an empty reason",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/4"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd8LA",
+        "name": "priority: medium",
+        "description": "",
+        "color": "0642e0"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnekIA",
+        "name": "cat: validation",
+        "description": "",
+        "color": "1acffc"
+      }
+    ],
+    "number": 3,
+    "state": "OPEN",
+    "title": "DEF-003: Non-date input to /apply/ causes a 500 server error",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/3"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneskQ",
+        "name": "cat: business-rule",
+        "description": "",
+        "color": "66c8d5"
+      }
+    ],
+    "number": 2,
+    "state": "OPEN",
+    "title": "DEF-002: Leave application accepted when it exceeds the leave balance",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/2"
+  },
+  {
+    "labels": [
+      {
+        "id": "LA_kwDOV4mizM8AAAADEjGD0g",
+        "name": "bug",
+        "description": "Something isn't working",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEndhrQ",
+        "name": "severity: major",
+        "description": "",
+        "color": "0052cc"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnd1BA",
+        "name": "priority: high",
+        "description": "",
+        "color": "827dbf"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEneM4A",
+        "name": "status: open",
+        "description": "",
+        "color": "1eb396"
+      },
+      {
+        "id": "LA_kwDOV4mizM8AAAADEnekIA",
+        "name": "cat: validation",
+        "description": "",
+        "color": "1acffc"
+      }
+    ],
+    "number": 1,
+    "state": "OPEN",
+    "title": "DEF-001: Leave application accepted when end date is before start date",
+    "url": "https://github.com/momnakhan24/Online_leave_Management_system/issues/1"
+  }
+]

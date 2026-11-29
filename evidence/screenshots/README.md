@@ -49,6 +49,17 @@ All screenshots were taken by a project member on their own screen and are not e
 | 50_axe_apply_after.png | axe-core result, apply screen, after the fix | Usability and accessibility |
 | 51_coverage_final_99_statement_100_branch.png | Terminal: 204 passed, 29 xfailed and the coverage table (99% statement, 100% branch) | White-box unit testing |
 | 52_coverage_views_html_final.png | Coverage report for views.py after our tests, only lines 484-487 missing | White-box unit testing |
+| B01_security_access_tests.png | Six automated role and ownership access-control checks passing | Security assessment |
+| B02_zap_passive_scan.png | ZAP passive-scan alerts in Safe Mode | Security assessment |
+| B03_cookie_security_attributes.png | Browser cookie HttpOnly, Secure, and SameSite attributes | Security assessment |
+| B04_pip_audit_clean.png | Clean production dependency vulnerability audit | Security assessment |
+| B05_k6_1vu_run1.png | k6 balance-load test, 1 VU, first run | Performance assessment |
+| B06_k6_1vu_run2.png | k6 balance-load test, 1 VU, second run | Performance assessment |
+| B07_k6_5vu_run1.png | k6 balance-load test, 5 VUs, first run | Performance assessment |
+| B08_k6_5vu_run2.png | k6 balance-load test, 5 VUs, second run | Performance assessment |
+| B09_recovery_failure_before_fix.png | Controlled approval failure exposing partial write and double deduction | Recovery assessment |
+| B10_recovery_pass_after_fix.png | Recovery test passing after the atomicity correction | Recovery assessment |
+| B11_pareto_chart.png | Pareto analysis of all GitHub defects by category | Defect analysis |
 
 | A01_sonar_overview_after_refresh.png | SonarQube Projects page after the coverage refresh: gate Failed, 92.8% coverage | Static analysis (SonarQube) |
 | A02_sonar_duplicates.png | SonarQube duplications overview | Static analysis (SonarQube) |

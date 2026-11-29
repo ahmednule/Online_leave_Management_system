@@ -30,9 +30,14 @@ const test = base.test.extend({
 });
 const expect = base.expect;
 
+const venvPython = process.platform === 'win32'
+  ? path.join('venv', 'Scripts', 'python.exe')
+  : path.join('venv', 'bin', 'python');
+const python = fs.existsSync(venvPython) ? venvPython : 'python';
+
 // Runs scripts/e2e_state.py and returns its JSON output (preconditions and postconditions).
 function py(...args) {
-  const out = execFileSync('python', ['scripts/e2e_state.py', ...args], { encoding: 'utf8' });
+  const out = execFileSync(python, ['scripts/e2e_state.py', ...args], { encoding: 'utf8' });
   return JSON.parse(out.trim().split(/\r?\n/).pop());
 }
 

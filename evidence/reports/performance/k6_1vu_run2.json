@@ -1,0 +1,171 @@
+{
+    "metrics": {
+        "http_reqs": {
+            "count": 5004,
+            "rate": 70.21859476541509
+        },
+        "http_req_blocked": {
+            "p(95)": 0,
+            "avg": 0.015199840127897685,
+            "min": 0,
+            "med": 0,
+            "max": 10.3346,
+            "p(90)": 0
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "checks": {
+            "passes": 10006,
+            "fails": 0,
+            "value": 1
+        },
+        "unexpected_failures": {
+            "passes": 0,
+            "fails": 5002,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 1
+        },
+        "data_sent": {
+            "count": 650862,
+            "rate": 9133.216432095844
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_req_waiting": {
+            "p(95)": 21.513259999999963,
+            "avg": 11.671595163868934,
+            "min": 0,
+            "med": 10.4326,
+            "max": 1247.2279,
+            "p(90)": 17.26257
+        },
+        "iteration_duration": {
+            "avg": 13.92051879248303,
+            "min": 0.5143,
+            "med": 12.83595,
+            "max": 188.1134,
+            "p(90)": 18.82276000000001,
+            "p(95)": 23.091385
+        },
+        "http_req_sending": {
+            "p(90)": 0,
+            "p(95)": 0.06167499999999482,
+            "avg": 0.04282444044764188,
+            "min": 0,
+            "med": 0,
+            "max": 16.5351
+        },
+        "http_req_duration": {
+            "min": 0.398,
+            "med": 12.351700000000001,
+            "max": 1247.2279,
+            "p(90)": 18.22713,
+            "p(95)": 22.44678499999999,
+            "avg": 13.674435651478802,
+            "thresholds": {
+                "p(95)<=500": false
+            }
+        },
+        "http_req_receiving": {
+            "med": 0.9311499999999999,
+            "max": 50.739,
+            "p(90)": 5.671029999999998,
+            "p(95)": 6.688949999999999,
+            "avg": 1.9600160471622705,
+            "min": 0
+        },
+        "data_received": {
+            "count": 98134736,
+            "rate": 1377074.991925458
+        },
+        "http_req_connecting": {
+            "max": 1.7647,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0003526578737010392,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 5004,
+            "value": 0
+        },
+        "iterations": {
+            "count": 5002,
+            "rate": 70.19052977949767
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 12.351700000000001,
+            "max": 1247.2279,
+            "p(90)": 18.22713,
+            "p(95)": 22.44678499999999,
+            "avg": 13.674435651478802,
+            "min": 0.398
+        }
+    },
+    "setup_data": {
+        "sessionCookie": "wtqd4ye8qch3motgjm9e51dsozud10j5"
+    },
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                    "login returns redirect": {
+                        "name": "login returns redirect",
+                        "path": "::setup::login returns redirect",
+                        "id": "fd246df62a07eab721eaf0cbeed3cec9",
+                        "passes": 1,
+                        "fails": 0
+                    },
+                    "login creates session cookie": {
+                        "id": "ce2b297c3b33fbe9e2e9ac30be6d24b8",
+                        "passes": 1,
+                        "fails": 0,
+                        "name": "login creates session cookie",
+                        "path": "::setup::login creates session cookie"
+                    }
+                }
+            }
+        },
+        "checks": {
+            "balance returns HTTP 200": {
+                "name": "balance returns HTTP 200",
+                "path": "::balance returns HTTP 200",
+                "id": "02ccc060a6135d098994509a8a54ff19",
+                "passes": 5002,
+                "fails": 0
+            },
+            "balance page content is present": {
+                "fails": 0,
+                "name": "balance page content is present",
+                "path": "::balance page content is present",
+                "id": "b31b2e6db31dbe320070f53dbab7a983",
+                "passes": 5002
+            }
+        },
+        "name": ""
+    }
+}
